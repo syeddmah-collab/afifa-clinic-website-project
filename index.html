@@ -1,0 +1,977 @@
+<title>Afifa Clinic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&family=Figtree:wght@400;500;600&family=Noto+Nastaliq+Urdu:wght@500;700&family=Noto+Naskh+Arabic:wght@400;600&display=swap">
+<style>
+/* Layout concept: glass layers over a sage-and-mist ground. The hero signature is a live goniometer (range-of-motion dial), the tool a physiotherapist actually measures with. Bilingual EN/UR with true RTL via logical properties. */
+:root{
+  --bg:#F2F5F1; --surface:#FFFFFF; --glass:rgba(255,255,255,.66);
+  --ink:#14302B; --muted:#4A625C; --sage:#7FA391; --sage-soft:#DCE8E0;
+  --accent:#1F6B57; --on-accent:#FFFFFF; --peach:#E8A583;
+  --line:rgba(20,48,43,.14); --line-strong:rgba(20,48,43,.28);
+  --shadow:0 18px 50px -22px rgba(20,48,43,.38);
+  --band:linear-gradient(135deg,#DCE8E0 0%,#C6DACD 100%);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C1815; --surface:#13241F; --glass:rgba(22,42,36,.62);
+    --ink:#E7F0EB; --muted:#9DB5AC; --sage:#5E9680; --sage-soft:#1B332C;
+    --accent:#4FB594; --on-accent:#06231A; --peach:#F0B08F;
+    --line:rgba(231,240,235,.14); --line-strong:rgba(231,240,235,.3);
+    --shadow:0 18px 50px -22px rgba(0,0,0,.7);
+    --band:linear-gradient(135deg,#17302A 0%,#1F4237 100%);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1815; --surface:#13241F; --glass:rgba(22,42,36,.62);
+  --ink:#E7F0EB; --muted:#9DB5AC; --sage:#5E9680; --sage-soft:#1B332C;
+  --accent:#4FB594; --on-accent:#06231A; --peach:#F0B08F;
+  --line:rgba(231,240,235,.14); --line-strong:rgba(231,240,235,.3);
+  --shadow:0 18px 50px -22px rgba(0,0,0,.7);
+  --band:linear-gradient(135deg,#17302A 0%,#1F4237 100%);
+  color-scheme:dark;
+}
+html[lang="ur"]{
+  --f-display:"Noto Nastaliq Urdu","Noto Naskh Arabic",serif;
+  --f-body:"Noto Naskh Arabic","Noto Nastaliq Urdu",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.65;
+  padding-left:0;padding-right:0;padding-block:0;overflow-x:hidden;
+}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--bg)}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;line-height:1.1;letter-spacing:-.01em}
+html[lang="ur"] h1,html[lang="ur"] h2,html[lang="ur"] h3{line-height:1.95;letter-spacing:0}
+html[lang="ur"] p,html[lang="ur"] li,html[lang="ur"] summary{line-height:2}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+section{padding-block:clamp(3rem,7vw,5.5rem)}
+.eyebrow{font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+html[lang="ur"] .eyebrow{letter-spacing:0;text-transform:none;font-size:.9rem}
+.h2{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:600}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.25);backdrop-filter:blur(16px) saturate(1.25);border:1px solid var(--line);box-shadow:var(--shadow)}
+.ph{background:var(--sage-soft);border:1px dashed var(--line-strong);border-radius:10px;padding:.35rem .7rem;display:inline-block}
+
+/* header */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;padding-block:.6rem}
+.bar{display:flex;align-items:center;gap:1rem;justify-content:space-between;border-radius:999px;padding-block:.3rem;padding-inline:1.1rem .6rem}
+.logo{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--f-display);font-weight:700;font-size:1.15rem;min-width:0;min-height:44px}
+.logo svg{flex:none}
+nav{display:none;gap:.5rem;font-size:.92rem;font-weight:500}
+nav a{text-decoration:none;color:var(--muted);padding:.7rem .6rem;border-radius:12px}
+nav a:hover{color:var(--ink)}
+.ctrls{display:flex;align-items:center;gap:.4rem}
+.seg{display:flex;border:1px solid var(--line-strong);border-radius:999px;padding:2px}
+.seg button,.iconbtn{font:inherit;font-size:.82rem;font-weight:600;border:0;background:transparent;color:var(--muted);cursor:pointer;border-radius:999px;padding:.32rem .75rem;min-height:44px;min-width:44px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--on-accent)}
+.iconbtn{width:44px;height:44px;padding:0;display:grid;place-items:center;border:1px solid var(--line-strong)}
+.iconbtn:hover{color:var(--ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;font:inherit;font-weight:600;text-decoration:none;border-radius:999px;padding:.9rem 1.5rem;min-height:48px;cursor:pointer;border:1px solid transparent;transition:transform .2s,box-shadow .2s,background .2s}
+.btn-primary{background:var(--accent);color:var(--on-accent);box-shadow:0 12px 28px -14px var(--accent)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{border-color:var(--line-strong);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--sage-soft)}
+[dir="rtl"] .flip{transform:scaleX(-1)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:clamp(2rem,5vw,4rem) clamp(3rem,6vw,5rem)}
+.hero::before,.hero::after{content:"";position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.hero::before{width:620px;height:620px;inset-inline-end:-180px;top:-120px;background:radial-gradient(closest-side,var(--sage),transparent);opacity:.42}
+.hero::after{width:420px;height:420px;inset-inline-start:-160px;bottom:-160px;background:radial-gradient(closest-side,var(--peach),transparent);opacity:.22}
+.hero .wrap{position:relative;z-index:1;display:grid;gap:2.5rem;align-items:center}
+.hero h1{font-size:clamp(2.6rem,7.5vw,4.9rem);font-weight:700;margin-block:.8rem 1.1rem}
+html[lang="ur"] .hero h1{font-size:clamp(2.1rem,6vw,3.7rem)}
+.hero .sub{font-size:1.12rem;color:var(--muted);max-width:34rem}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.8rem}
+.vis{position:relative;min-width:0;padding-bottom:1rem}
+.rom{border-radius:32px;padding:1.2rem 1.2rem 1.4rem}
+.rom svg{display:block;width:100%;height:auto;overflow:visible}
+.readout{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap;padding-inline:.4rem}
+.readout b{font-family:var(--f-display);font-size:2.6rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1;min-width:3.3ch}
+html[lang="ur"] .readout b{font-family:"Bricolage Grotesque",sans-serif}
+.readout span{font-size:.85rem;color:var(--muted)}
+.chip{display:flex;align-items:center;gap:.6rem;border-radius:18px;padding:.7rem 1rem;font-size:.88rem;font-weight:500;margin-top:.8rem}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--peach);flex:none}
+.chip.b i{background:var(--accent)}
+
+/* trust */
+.trust{padding-block:0}
+.trust ul{list-style:none;margin:0;padding:1.1rem 1.4rem;border-radius:24px;display:grid;gap:.7rem;font-size:.95rem;font-weight:500}
+.trust li{display:flex;align-items:center;gap:.7rem}
+.trust svg{color:var(--accent);flex:none}
+
+/* services */
+.head{display:grid;gap:.6rem;margin-bottom:2.2rem}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:1.5rem;display:flex;align-items:center;gap:1rem;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card .ic{width:52px;height:52px;border-radius:16px;background:var(--sage-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.card h3{font-size:1.12rem;font-weight:600;line-height:1.3}
+
+/* clinic */
+.split{display:grid;gap:2.2rem;align-items:center}
+.photo{position:relative;border-radius:30px;background:repeating-linear-gradient(135deg,var(--sage-soft) 0 14px,var(--surface) 14px 28px);border:1px dashed var(--line-strong);display:grid;place-items:center;color:var(--muted);font-size:.74rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:1rem;aspect-ratio:4/3;max-width:100%}
+html[lang="ur"] .photo{letter-spacing:0;text-transform:none;font-size:.9rem}
+.photo.arch{aspect-ratio:4/5;border-radius:999px 999px 30px 30px;max-width:380px;width:100%}
+.copy{display:grid;gap:1rem;min-width:0}
+.copy p{color:var(--muted)}
+dl{margin:0;display:grid;gap:.8rem;border-radius:22px;padding:1.2rem 1.4rem}
+dl div{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;font-size:.95rem}
+dt{color:var(--muted)}
+dd{margin:0;font-weight:600}
+
+/* steps */
+.steps{display:grid;gap:1rem;counter-reset:s;list-style:none;margin:0;padding:0}
+.steps li{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:1.5rem;display:grid;gap:.5rem}
+.steps .n{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;font-size:2.4rem;line-height:1;color:var(--sage)}
+.steps h3{font-size:1.2rem;font-weight:600}
+.steps p{color:var(--muted);font-size:.96rem}
+
+/* home visits band */
+.band{background:var(--band);border-radius:36px;padding:clamp(1.6rem,5vw,3.4rem);display:grid;gap:1.6rem;position:relative;overflow:hidden}
+.band::after{content:"";position:absolute;inset-inline-end:-80px;top:-80px;width:300px;height:300px;border-radius:50%;border:44px solid var(--glass);pointer-events:none}
+.band>*{position:relative;z-index:1}
+.band p{color:var(--muted);max-width:36rem}
+.cities{display:flex;flex-wrap:wrap;gap:.6rem}
+.cities span{border:1px solid var(--line-strong);border-radius:999px;padding:.4rem 1rem;font-weight:600;font-size:.92rem;background:var(--glass)}
+
+/* faq */
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:1.05rem;list-style:none;display:flex;justify-content:space-between;gap:1rem;align-items:center;padding-block:1.1rem;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:1.5rem;color:var(--accent);line-height:1;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0;padding-bottom:1.1rem;color:var(--muted)}
+
+/* final cta */
+.final{border-radius:36px;padding:clamp(2rem,6vw,4rem);text-align:center;display:grid;gap:1.4rem;justify-items:center}
+.final h2{font-size:clamp(1.9rem,5vw,3.2rem);font-weight:700;max-width:18ch}
+footer{padding-block:2rem 7rem;color:var(--muted);font-size:.88rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;justify-content:space-between;border-top:1px solid var(--line);padding-top:1.4rem}
+footer .wrap{padding-top:1.4rem}
+
+/* sticky mobile whatsapp */
+.stick{position:fixed;inset-inline:0;bottom:0;z-index:55;padding:.7rem max(16px,env(safe-area-inset-right,0px)) calc(.7rem + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:linear-gradient(to top,var(--bg) 60%,transparent)}
+.stick .btn{width:100%}
+
+@media (min-width:860px){
+  .hero .wrap{grid-template-columns:1.1fr .9fr;gap:3rem}
+  .vis{padding-bottom:0}
+  .vis .chip{position:absolute;margin:0;width:max-content;max-width:90%}
+  .vis .chip.a{inset-inline-start:-2.5rem;bottom:-1.2rem}
+  .vis .chip.b{inset-inline-end:-1rem;top:-1rem}
+  .trust ul{grid-template-columns:repeat(3,auto);justify-content:space-between}
+  .split{grid-template-columns:1fr 1fr;gap:4rem}
+  .steps{grid-template-columns:repeat(3,1fr)}
+  .band{grid-template-columns:1.4fr 1fr;align-items:center}
+  .stick{display:none}
+  footer{padding-bottom:2.5rem}
+}
+@media (max-width:859px){.logo span.t{font-size:1.02rem}.bar{padding-inline:.9rem .4rem}}
+/* menu, sheet, skip link, replay, focus */
+#theme{display:none}
+.sheet{margin-top:.5rem;border-radius:28px;padding:.5rem;display:grid;max-height:calc(100dvh - 120px);overflow-y:auto}
+.sheet a,.sheet button{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:52px;padding:0 1.1rem;border-radius:18px;text-decoration:none;font:inherit;font-weight:600;color:var(--ink);background:transparent;border:0;cursor:pointer;text-align:start;width:100%}
+.sheet a:hover,.sheet button:hover{background:var(--sage-soft)}
+.sheet a[aria-current]{background:var(--sage-soft);color:var(--accent)}
+.sheet .sep{height:1px;background:var(--line);margin:.3rem 1rem}
+.skip{position:absolute;inset-inline-start:16px;top:-80px;z-index:70;background:var(--accent);color:var(--on-accent);padding:.75rem 1.1rem;border-radius:12px;font-weight:600;text-decoration:none}
+.skip:focus{top:calc(env(safe-area-inset-top,0px) + 8px)}
+h1:focus{outline:none}
+.replay{margin-inline-start:auto}
+.readout{align-items:center}
+.back svg{transform:scaleX(-1)}
+[dir="rtl"] .back svg{transform:none}
+@media (min-width:860px){#theme{display:grid}.sheet .theme-row{display:none}}
+@media (min-width:1100px){nav{display:flex}.menu{display:none}.sheet{display:none!important}}
+/* services page */
+nav a[aria-current]{color:var(--ink);font-weight:600}
+.back{display:inline-flex;align-items:center;gap:.4rem;font-weight:600;font-size:.9rem;color:var(--muted);text-decoration:none;min-height:44px;margin-bottom:.1rem}
+.back:hover{color:var(--ink)}
+.phead{position:relative;overflow:hidden;padding-block:clamp(2rem,5vw,3.5rem) 1rem}
+.phead::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;inset-inline-end:-160px;top:-180px;background:radial-gradient(closest-side,var(--sage),transparent);opacity:.38;pointer-events:none}
+.phead .wrap{position:relative;z-index:1;display:grid;gap:1rem;justify-items:start}
+.phead h1{font-size:clamp(2.2rem,6vw,3.8rem);font-weight:700;max-width:18ch}
+html[lang="ur"] .phead h1{font-size:clamp(1.9rem,5vw,3rem)}
+.phead .sub{font-size:1.08rem;color:var(--muted);max-width:40rem}
+.pills{display:flex;flex-wrap:wrap;gap:.6rem}
+.pill{display:inline-flex;align-items:center;gap:.5rem;border-radius:999px;padding:.4rem .9rem;font-size:.85rem;font-weight:500;border:1px solid var(--line-strong);background:var(--glass)}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--peach);flex:none}
+.pill.b i{background:var(--accent)}
+.sgrid{display:grid;gap:1.6rem}
+.sidx{min-width:0}
+.sidx ul{list-style:none;margin:0;padding:0 0 .4rem;display:flex;gap:.5rem;overflow-x:auto}
+.sidx a{display:flex;align-items:center;min-height:44px;white-space:nowrap;text-decoration:none;font-size:.88rem;font-weight:600;padding:.5rem .95rem;border-radius:999px;border:1px solid var(--line-strong);color:var(--muted)}
+.sidx a:hover{background:var(--sage-soft);color:var(--ink)}
+.slist{display:grid;gap:1.1rem;min-width:0}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:clamp(1.3rem,3vw,2rem);display:grid;gap:.9rem;scroll-margin-top:calc(env(safe-area-inset-top,0px) + 90px);min-width:0}
+.svc .ic{width:52px;height:52px;border-radius:16px;background:var(--sage-soft);color:var(--accent);display:grid;place-items:center;flex:none}
+.svc-top{display:flex;align-items:center;gap:1rem}
+.svc-top h2{font-size:clamp(1.25rem,3vw,1.6rem);font-weight:600}
+.svc p{color:var(--muted);max-width:60ch}
+.lbl{font-size:.75rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+html[lang="ur"] .lbl{letter-spacing:0;text-transform:none;font-size:.9rem}
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.tags li{border-radius:999px;background:var(--sage-soft);padding:.35rem .85rem;font-size:.88rem;font-weight:500}
+.tags li.ph{border-radius:10px;border:1px dashed var(--line-strong)}
+.svc-foot{display:flex;flex-wrap:wrap;gap:.8rem 1rem;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:1rem;margin-top:.3rem}
+.avail{font-size:.88rem;color:var(--muted);font-weight:500}
+.note{font-size:.85rem;color:var(--muted);margin-top:.4rem;max-width:60ch}
+.help{display:grid;gap:1rem;justify-items:start}
+@media (min-width:860px){
+  .sgrid{grid-template-columns:230px 1fr;gap:3rem;align-items:start}
+  .sidx{position:sticky;top:calc(env(safe-area-inset-top,0px) + 96px)}
+  .sidx ul{flex-direction:column;overflow:visible;gap:.3rem}
+  .sidx a{white-space:normal;border-radius:16px;border-color:transparent;padding:.6rem .9rem}
+}
+/* home visits page */
+.cities-grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.city{background:var(--surface);border:1px solid var(--line);border-radius:30px;padding:1.6rem;display:grid;gap:.8rem;min-width:0}
+.city h3{font-size:1.5rem;font-weight:600}
+.city .lbl{margin-top:.2rem}
+.who{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr))}
+.who div{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:1.4rem;display:grid;gap:.5rem;align-content:start}
+.who h3{font-size:1.15rem;font-weight:600}
+.who p{color:var(--muted);font-size:.95rem}
+.check{list-style:none;margin:0;padding:0;display:grid;gap:.8rem}
+.check li{display:flex;gap:.8rem;align-items:flex-start;color:var(--ink)}
+.check svg{color:var(--accent);flex:none;margin-top:.35rem}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<a class="skip" id="skip" href="#top" data-i="skip">Skip to content</a>
+<header>
+  <div class="wrap">
+    <div class="bar glass">
+      <a class="logo" href="#top" aria-label="Afifa Clinic" data-al="brand">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 24A12 12 0 0 1 28 24" stroke="currentColor" stroke-width="3" stroke-linecap="round" style="color:var(--accent)"/><path d="M16 24L24 11" stroke="var(--peach)" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="24" r="2.6" fill="var(--ink)"/></svg>
+        <span class="t" data-i="brand">Afifa Clinic</span>
+      </a>
+      <nav aria-label="Main" data-al="nav_label">
+        <a href="#services" data-i="nav_services">Services</a>
+        <a href="#clinic" data-i="nav_clinic">Clinic</a>
+        <a href="#home-visits" data-i="nav_home">Home visits</a>
+        <a href="#about" data-i="nav_about">About</a>
+        <a href="#faq" data-i="nav_faq">FAQ</a>
+        <a href="#contact" data-i="nav_contact">Contact</a>
+      </nav>
+      <div class="ctrls">
+        <div class="seg" role="group" aria-label="Language" data-al="lang_label">
+          <button type="button" id="l-en" aria-pressed="true">EN</button>
+          <button type="button" id="l-ur" aria-pressed="false" lang="ur">اردو</button>
+        </div>
+        <button type="button" class="iconbtn" id="theme" aria-label="Switch to dark mode">
+          <svg id="theme-ic" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg>
+        </button>
+        <button type="button" class="iconbtn menu" id="menu" aria-expanded="false" aria-controls="sheet" aria-label="Menu" data-al="menu_label">
+          <svg id="ic-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+          <svg id="ic-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" hidden><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="sheet glass" id="sheet" role="navigation" aria-label="Menu" data-al="menu_label" hidden>
+      <a href="#services" data-i="nav_services">Services</a>
+      <a href="#clinic" data-i="nav_clinic">Clinic</a>
+      <a href="#home-visits" data-i="nav_home">Home visits</a>
+      <a href="#about" data-i="nav_about">About</a>
+      <a href="#faq" data-i="nav_faq">FAQ</a>
+      <a href="#contact" data-i="nav_contact">Contact</a>
+      <div class="sep theme-row"></div>
+      <button type="button" class="theme-row" id="theme2"><span id="theme2-lbl">Switch to dark mode</span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" data-i="eyebrow">Physiotherapy · Islamabad &amp; Rawalpindi</p>
+        <h1 data-i="h1">Move better. Live better.</h1>
+        <p class="sub" data-i="sub">Personalized physiotherapy with Dr. Afifa, at our clinic or in the comfort of your home.</p>
+        <div class="actions">
+          <a class="btn btn-primary" data-wa="general" href="#" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1.2-1.2-1.8-1-.8.6a3 3 0 0 1-1.5-1.5l.6-.8-1-1.8L9 9.5z"/></svg>
+            <span data-i="help_btn">Message us on WhatsApp</span>
+          </a>
+          <a class="btn btn-ghost" href="#services">
+            <span data-i="hero_services">See our services</span>
+            <svg class="flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="vis">
+        <div class="rom glass" role="img" aria-label="Animated range-of-motion dial" data-al="dial_label">
+          <svg viewBox="0 0 360 210" aria-hidden="true">
+            <path d="M30 190A150 150 0 0 1 330 190" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <path id="wedge" d="" fill="var(--sage)" opacity=".38"/>
+            <g id="ticks"></g>
+            <line x1="180" y1="190" x2="322" y2="190" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" opacity=".55"/>
+            <line id="arm" x1="180" y1="190" x2="180" y2="50" stroke="var(--accent)" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="180" cy="190" r="9" fill="var(--surface)" stroke="var(--ink)" stroke-width="3"/>
+            <circle id="tip" r="6" fill="var(--peach)"/>
+          </svg>
+          <div class="readout"><b id="deg">110°</b><span data-i="rom_label">Knee flexion · sample range-of-motion reading</span><button type="button" class="iconbtn replay" id="replay" aria-label="Replay animation" data-al="replay_label"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4h4"/></svg></button></div>
+        </div>
+        <div class="chip glass b"><i></i><span data-i="chip_home">Home visits · Islamabad &amp; Rawalpindi</span></div>
+        <div class="chip glass a"><i></i><span data-i="chip_clinic">Clinic sessions · Opening soon</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="trust">
+    <div class="wrap">
+      <ul class="glass">
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9l9-5 9 5-9 5-9-5z"/><path d="M7 11.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-4.5"/></svg><span data-i="t1">DPT, GC University Faisalabad</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i="t2">Clinic in [AREA/CITY]</span></li>
+        <li><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg><span data-i="t3">Home visits in Islamabad and Rawalpindi</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="services-preview">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow" data-i="s_eyebrow">Services</p><h2 class="h2" data-i="s_title">How we can help</h2><a class="btn btn-ghost" style="justify-self:start;margin-top:.6rem" href="#services"><span data-i="view_all">View all services</span><svg class="flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      <div class="grid">
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.9"/><circle cx="12" cy="10" r="1.9"/><circle cx="12" cy="15.5" r="1.9"/><path d="M9 20.5h6"/></svg></div><h3 data-i="sv1">Back and neck pain</h3></div>
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div><h3 data-i="sv2">Sports and muscle injuries</h3></div>
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></div><h3 data-i="sv3">Post-surgery rehabilitation</h3></div>
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="17" r="2"/><path d="M8 7h8M7 9l4 6M17 9l-4 6"/></svg></div><h3 data-i="sv4">Stroke and neurological recovery</h3></div>
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="2.3"/><path d="M12 9v6M7.5 11l4.5 1 4.5-1M9 21l3-6 3 6"/></svg></div><h3 data-i="sv5">Pediatric physiotherapy</h3></div>
+        <div class="card"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 21V9a3.5 3.5 0 1 1 7 0"/></svg></div><h3 data-i="sv6">Elderly care and mobility</h3></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="clinic">
+    <div class="wrap split">
+      <div class="photo" data-i="ph_clinic">Photo placeholder · Clinic interior</div>
+      <div class="copy">
+        <p class="eyebrow" data-i="c_eyebrow">The clinic</p>
+        <h2 class="h2" data-i="c_title">A calm space to recover</h2>
+        <p class="ph" data-i="c_text">[CLINIC DESCRIPTION: a short paragraph about the space and equipment]</p>
+        <dl class="glass">
+          <div><dt data-i="c_addr">Address</dt><dd class="ph" data-i="c_addr_v">[ADDRESS]</dd></div>
+          <div><dt data-i="c_hours">Hours</dt><dd class="ph" data-i="c_hours_v">[HOURS]</dd></div>
+          <div><dt data-i="c_open">Opening</dt><dd class="ph" data-i="c_open_v">[DATE]</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow" data-i="h_eyebrow">Your first visit</p><h2 class="h2" data-i="h_title">How it works</h2></div>
+      <ol class="steps">
+        <li><span class="n">1</span><h3 data-i="st1">Message us</h3><p data-i="st1p">Send us a message on WhatsApp.</p></li>
+        <li><span class="n">2</span><h3 data-i="st2">Get assessed</h3><p data-i="st2p">We look at your condition and goals.</p></li>
+        <li><span class="n">3</span><h3 data-i="st3">Start your plan</h3><p data-i="st3p">A treatment plan built around you.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="home-visits-preview">
+    <div class="wrap">
+      <div class="band">
+        <div style="display:grid;gap:1rem;min-width:0">
+          <p class="eyebrow" data-i="v_eyebrow">Home visits</p>
+          <h2 class="h2" data-i="v_title">Can't come to us? We'll come to you.</h2>
+          <p data-i="v_text">Home sessions are available across Islamabad and Rawalpindi, ideal for children, elderly patients, and recovery after surgery.</p>
+        </div>
+        <div style="display:grid;gap:1.2rem;justify-items:start">
+          <div class="cities"><span data-i="city1">Islamabad</span><span data-i="city2">Rawalpindi</span></div>
+          <a class="btn btn-primary" data-wa="home" href="#" target="_blank" rel="noopener"><span data-i="cta_home2">Request a home visit</span></a>
+          <a class="btn btn-ghost" href="#home-visits"><span data-i="hv_more">How home visits work</span><svg class="flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about-preview">
+    <div class="wrap split">
+      <div class="photo arch" data-i="ph_about">Photo placeholder · Dr. Afifa</div>
+      <div class="copy">
+        <p class="eyebrow" data-i="a_eyebrow">About</p>
+        <h2 class="h2" data-i="a_title">Meet Dr. Afifa</h2>
+        <p class="ph" data-i="a_text">[SHORT BIO: her approach, why she became a physiotherapist]</p>
+        <p><span class="ph" data-i="a_cred">DPT · GC University Faisalabad</span></p>
+        <a class="btn btn-ghost" style="justify-self:start" href="#about"><span data-i="ab_more">Read her story</span><svg class="flip" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap" style="max-width:820px">
+      <div class="head"><p class="eyebrow" data-i="f_eyebrow">Questions</p><h2 class="h2" data-i="f_title">Good to know</h2></div>
+      <details open><summary data-i="q1">Do you offer home visits?</summary><p data-i="a1">Yes, in Islamabad and Rawalpindi.</p></details>
+      <details><summary data-i="q2">Do I need a doctor's referral?</summary><p class="ph" data-i="a2">[TO CONFIRM WITH AFIFA]</p></details>
+      <details><summary data-i="q3">What should I bring to my first session?</summary><p class="ph" data-i="a3">[TO CONFIRM WITH AFIFA]</p></details>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="final glass">
+        <h2 data-i="fin">Ready to start feeling better?</h2>
+        <a class="btn btn-primary" data-wa="general" href="#" target="_blank" rel="noopener">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1.2-1.2-1.8-1-.8.6a3 3 0 0 1-1.5-1.5l.6-.8-1-1.8L9 9.5z"/></svg>
+          <span data-i="fin_btn">Book on WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="view-contact" hidden>
+  <section class="phead">
+    <div class="wrap">
+      <a class="back" href="#top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-i="back">Home</span></a>
+      <p class="eyebrow" data-i="nav_contact">Contact</p>
+      <h1 data-i="ct_title">Book your session</h1>
+      <p class="sub" data-i="ct_sub">The fastest way to reach us is WhatsApp. Choose how you would like to be seen.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:2rem">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow" data-i="ct_opt_eyebrow">Choose one</p><h2 class="h2" data-i="ct_opt_title">How would you like to be seen?</h2></div>
+      <div class="cities-grid">
+        <div class="city">
+          <div><span class="pill"><i></i><span data-i="ct_soon">Opening soon</span></span></div>
+          <h3 data-i="ct_c_title">Clinic session</h3>
+          <p style="color:var(--muted)" data-i="ct_c_text">Visit Dr. Afifa at the clinic for an assessment and treatment.</p>
+          <p class="lbl" data-i="c_addr">Address</p><p class="ph" data-i="c_addr_v">[ADDRESS]</p>
+          <p class="lbl" data-i="c_hours">Hours</p><p class="ph" data-i="c_hours_v">[HOURS]</p>
+          <a class="btn btn-primary" data-wa="clinic" href="#" target="_blank" rel="noopener" style="justify-self:start;margin-top:.4rem"><span data-i="cta_clinic">Book a clinic session</span></a>
+        </div>
+        <div class="city">
+          <div><span class="pill b"><i></i><span data-i="ct_avail">Available</span></span></div>
+          <h3 data-i="ct_h_title">Home visit</h3>
+          <p style="color:var(--muted)" data-i="ct_h_text">Treatment at home across Islamabad and Rawalpindi.</p>
+          <p class="lbl" data-i="hv_cov_title">Where we visit</p>
+          <div class="cities"><span data-i="city1">Islamabad</span><span data-i="city2">Rawalpindi</span></div>
+          <a class="btn btn-primary" data-wa="home" href="#" target="_blank" rel="noopener" style="justify-self:start;margin-top:.4rem"><span data-i="cta_home2">Request a home visit</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="copy">
+        <p class="eyebrow" data-i="ct_o_eyebrow">Other ways to reach us</p>
+        <h2 class="h2" data-i="ct_o_title">Get in touch</h2>
+        <dl class="glass">
+          <div><dt data-i="ct_wa">WhatsApp</dt><dd class="ph" data-i="ct_wa_v">[WHATSAPP NUMBER]</dd></div>
+          <div><dt data-i="ct_ph">Phone</dt><dd class="ph" data-i="ct_ph_v">[PHONE]</dd></div>
+          <div><dt data-i="ct_em">Email</dt><dd class="ph" data-i="ct_em_v">[EMAIL]</dd></div>
+          <div><dt data-i="ct_so">Social media</dt><dd class="ph" data-i="ct_so_v">[SOCIAL LINKS]</dd></div>
+        </dl>
+      </div>
+      <div class="copy">
+        <h3 style="font-size:1.25rem;font-weight:600" data-i="ct_tip_title">What to include in your message</h3>
+        <ul class="check">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i="ct_t1">Your name</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i="ct_t2">What is bothering you</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i="ct_t3">Your preferred day and time</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i="ct_t4">Your area, for home visits</span></li>
+        </ul>
+        <p class="note" data-i="ct_emerg">For medical emergencies, please go to your nearest hospital. We cannot respond to emergencies through WhatsApp.</p>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="photo" style="aspect-ratio:16/7" data-i="ct_map">Map placeholder · added once the address is confirmed</div>
+    </div>
+  </section>
+</main>
+
+<main id="view-about" hidden>
+  <section class="phead">
+    <div class="wrap">
+      <a class="back" href="#top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-i="back">Home</span></a>
+      <p class="eyebrow" data-i="a_eyebrow">About</p>
+      <h1 data-i="a_title">Meet Dr. Afifa</h1>
+      <p class="sub" data-i="ab_sub">Physiotherapist with a DPT from GC University Faisalabad, caring for patients at the clinic and in their homes.</p>
+    </div>
+  </section>
+
+  <section style="padding-top:2rem">
+    <div class="wrap split">
+      <div class="photo arch" data-i="ph_about">Photo placeholder · Dr. Afifa</div>
+      <div class="copy">
+        <p class="eyebrow" data-i="ab_story">Her story</p>
+        <p class="ph" data-i="a_text">[SHORT BIO: her approach, why she became a physiotherapist]</p>
+        <p class="ph" data-i="ab_bio2">[SECOND PARAGRAPH: what she enjoys most about treating patients]</p>
+        <div class="actions" style="margin-top:.4rem">
+          <a class="btn btn-primary" data-wa="general" href="#" target="_blank" rel="noopener"><span data-i="fin_btn">Book on WhatsApp</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="copy">
+        <p class="eyebrow" data-i="ab_cred_eyebrow">Credentials</p>
+        <h2 class="h2" data-i="ab_cred_title">Qualifications and experience</h2>
+      </div>
+      <dl class="glass">
+        <div><dt data-i="ab_deg">Degree</dt><dd data-i="ab_deg_v">DPT (Doctor of Physical Therapy)</dd></div>
+        <div><dt data-i="ab_uni">University</dt><dd data-i="ab_uni_v">GC University Faisalabad</dd></div>
+        <div><dt data-i="ab_reg">Registration</dt><dd class="ph" data-i="ab_reg_v">[REGISTRATION / LICENSE NUMBER]</dd></div>
+        <div><dt data-i="ab_exp">Experience</dt><dd class="ph" data-i="ab_exp_v">[YEARS AND PLACES OF PRACTICE]</dd></div>
+        <div><dt data-i="ab_lang">Languages</dt><dd class="ph" data-i="ab_lang_v">[LANGUAGES SPOKEN]</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head"><p class="eyebrow" data-i="ab_ap_eyebrow">Her approach</p><h2 class="h2" data-i="ab_ap_title">What to expect</h2></div>
+      <div class="who">
+        <div><h3 class="ph" data-i="ap1">[APPROACH POINT 1]</h3><p class="ph" data-i="apd">[SHORT DESCRIPTION]</p></div>
+        <div><h3 class="ph" data-i="ap2">[APPROACH POINT 2]</h3><p class="ph" data-i="apd">[SHORT DESCRIPTION]</p></div>
+        <div><h3 class="ph" data-i="ap3">[APPROACH POINT 3]</h3><p class="ph" data-i="apd">[SHORT DESCRIPTION]</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="final glass">
+        <h2 data-i="fin">Ready to start feeling better?</h2>
+        <a class="btn btn-primary" data-wa="general" href="#" target="_blank" rel="noopener"><span data-i="fin_btn">Book on WhatsApp</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="view-home-visits" hidden>
+  <section class="phead">
+    <div class="wrap">
+      <a class="back" href="#top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-i="back">Home</span></a>
+      <p class="eyebrow" data-i="v_eyebrow">Home visits</p>
+      <h1 data-i="hv_title">Physiotherapy in your own space</h1>
+      <p class="sub" data-i="hv_sub">Dr. Afifa visits patients across Islamabad and Rawalpindi, so recovery can happen where you are most comfortable.</p>
+      <div class="actions" style="margin-top:.4rem">
+        <a class="btn btn-primary" data-wa="home" href="#" target="_blank" rel="noopener"><span data-i="cta_home2">Request a home visit</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:2rem">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow" data-i="hv_cov_eyebrow">Coverage</p><h2 class="h2" data-i="hv_cov_title">Where we visit</h2></div>
+      <div class="cities-grid">
+        <div class="city"><h3 data-i="city1">Islamabad</h3><p class="lbl" data-i="hv_areas">Areas covered</p><p class="ph" data-i="hv_areas_v">[SECTORS / AREAS TO CONFIRM]</p></div>
+        <div class="city"><h3 data-i="city2">Rawalpindi</h3><p class="lbl" data-i="hv_areas">Areas covered</p><p class="ph" data-i="hv_areas_v">[SECTORS / AREAS TO CONFIRM]</p></div>
+      </div>
+      <p class="note" data-i="hv_cov_note">Not sure we cover your area? Message us and we will confirm.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head"><p class="eyebrow" data-i="hv_who_eyebrow">Who it helps</p><h2 class="h2" data-i="hv_who_title">Home care that fits real life</h2></div>
+      <div class="who">
+        <div><h3 data-i="w1">Children</h3><p data-i="w1d">A familiar place helps little ones relax and take part in play-based exercises.</p></div>
+        <div><h3 data-i="w2">Older adults</h3><p data-i="w2d">No travel, no waiting rooms, and exercises practised in the space where balance matters most.</p></div>
+        <div><h3 data-i="w3">After surgery</h3><p data-i="w3d">Early recovery is easier when you do not have to travel while in pain.</p></div>
+        <div><h3 data-i="w4">Limited mobility</h3><p data-i="w4d">For patients who find it hard to leave the house, treatment comes to them.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="head"><p class="eyebrow" data-i="hv_h_eyebrow">How a visit works</p><h2 class="h2" data-i="hv_h_title">Simple from the first message</h2></div>
+      <ol class="steps">
+        <li><span class="n">1</span><h3 data-i="hs1">Message us</h3><p data-i="hs1p">Tell us your area and what is bothering you.</p></li>
+        <li><span class="n">2</span><h3 data-i="hs2">Confirm a time</h3><p data-i="hs2p">We agree a day and time that suits you.</p></li>
+        <li><span class="n">3</span><h3 data-i="hs3">Assessment at home</h3><p data-i="hs3p">We assess you, start treatment, and plan your next sessions.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap split">
+      <div class="copy">
+        <p class="eyebrow" data-i="hv_p_eyebrow">Before we arrive</p>
+        <h2 class="h2" data-i="hv_p_title">How to prepare</h2>
+        <ul class="check">
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i="pr1">A quiet, clear area where you can lie down and move</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i="pr2">Comfortable clothing you can move in</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i="pr3">Medical reports, scans, and prescriptions, if you have them</span></li>
+          <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span data-i="pr4">A family member nearby, especially for children and older adults</span></li>
+        </ul>
+      </div>
+      <dl class="glass">
+        <div><dt data-i="hv_d_hours">Visit hours</dt><dd class="ph" data-i="c_hours_v">[HOURS]</dd></div>
+        <div><dt data-i="hv_d_fee">Visit fee</dt><dd class="ph" data-i="a2">[TO CONFIRM WITH AFIFA]</dd></div>
+        <div><dt data-i="hv_d_equip">Equipment brought</dt><dd class="ph" data-i="a2">[TO CONFIRM WITH AFIFA]</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="final glass">
+        <h2 data-i="hv_cta_title">Ready to book a home visit?</h2>
+        <p style="color:var(--muted);max-width:44ch" data-i="hv_cta_text">Send us your area and concern on WhatsApp. We will reply with available times.</p>
+        <a class="btn btn-primary" data-wa="home" href="#" target="_blank" rel="noopener"><span data-i="cta_home2">Request a home visit</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<main id="view-services" hidden>
+  <section class="phead">
+    <div class="wrap">
+      <a class="back" href="#top"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span data-i="back">Home</span></a>
+      <p class="eyebrow" data-i="s_eyebrow">Services</p>
+      <h1 data-i="sp_title">Care that starts with listening</h1>
+      <p class="sub" data-i="sp_sub">Every plan begins with an assessment, so your treatment fits your condition, your goals, and your daily life.</p>
+      <div class="pills"><span class="pill"><i></i><span data-i="chip_clinic">Clinic sessions · Opening soon</span></span><span class="pill b"><i></i><span data-i="chip_home">Home visits · Islamabad &amp; Rawalpindi</span></span></div>
+    </div>
+  </section>
+
+  <section style="padding-top:1.5rem">
+    <div class="wrap sgrid">
+      <aside class="sidx" aria-label="Services">
+        <ul>
+          <li><a href="#svc-back" data-i="sv1">Back and neck pain</a></li>
+          <li><a href="#svc-sports" data-i="sv2">Sports and muscle injuries</a></li>
+          <li><a href="#svc-surgery" data-i="sv3">Post-surgery rehabilitation</a></li>
+          <li><a href="#svc-neuro" data-i="sv4">Stroke and neurological recovery</a></li>
+          <li><a href="#svc-child" data-i="sv5">Pediatric physiotherapy</a></li>
+          <li><a href="#svc-elder" data-i="sv6">Elderly care and mobility</a></li>
+        </ul>
+      </aside>
+      <div class="slist">
+        <article class="svc" id="svc-back">
+          <div class="svc-top"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.9"/><circle cx="12" cy="10" r="1.9"/><circle cx="12" cy="15.5" r="1.9"/><path d="M9 20.5h6"/></svg></div><h2 data-i="sv1">Back and neck pain</h2></div>
+          <p data-i="sv1d">Hands-on treatment, targeted exercise, and posture guidance to ease pain and stiffness and help you move comfortably again.</p>
+          <p class="lbl" data-i="common">Commonly treated</p>
+          <ul class="tags"><li data-i="sv1a">Neck stiffness</li><li data-i="sv1b">Lower back pain</li><li data-i="sv1c">Posture-related pain</li><li data-i="sv1e">Sciatica</li></ul>
+          <div class="svc-foot"><span class="avail" data-i="avail">Clinic · Home visit</span><a class="btn btn-ghost" data-wa="svc:sv1" href="#" target="_blank" rel="noopener"><span data-i="ask">Ask about this service</span></a></div>
+        </article>
+        <article class="svc" id="svc-sports">
+          <div class="svc-top"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg></div><h2 data-i="sv2">Sports and muscle injuries</h2></div>
+          <p data-i="sv2d">Rehabilitation for muscle, ligament, and tendon injuries, with a gradual plan to rebuild strength and return to your activity.</p>
+          <p class="lbl" data-i="common">Commonly treated</p>
+          <ul class="tags"><li data-i="sv2a">Muscle strains</li><li data-i="sv2b">Ligament sprains</li><li data-i="sv2c">Tendon pain</li><li data-i="sv2e">Return-to-sport training</li></ul>
+          <div class="svc-foot"><span class="avail" data-i="avail">Clinic · Home visit</span><a class="btn btn-ghost" data-wa="svc:sv2" href="#" target="_blank" rel="noopener"><span data-i="ask">Ask about this service</span></a></div>
+        </article>
+        <article class="svc" id="svc-surgery">
+          <div class="svc-top"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></div><h2 data-i="sv3">Post-surgery rehabilitation</h2></div>
+          <p data-i="sv3d">Guided recovery after surgery to restore movement, strength, and confidence, following your surgeon's advice.</p>
+          <p class="lbl" data-i="common">Commonly treated</p>
+          <ul class="tags"><li data-i="sv3a">Joint replacement recovery</li><li data-i="sv3b">Fracture rehabilitation</li><li data-i="sv3c">Ligament repair recovery</li><li data-i="sv3e">Strength and mobility rebuilding</li></ul>
+          <div class="svc-foot"><span class="avail" data-i="avail">Clinic · Home visit</span><a class="btn btn-ghost" data-wa="svc:sv3" href="#" target="_blank" rel="noopener"><span data-i="ask">Ask about this service</span></a></div>
+        </article>
+        <article class="svc" id="svc-neuro">
+          <div class="svc-top"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="6" cy="7" r="2"/><circle cx="18" cy="7" r="2"/><circle cx="12" cy="17" r="2"/><path d="M8 7h8M7 9l4 6M17 9l-4 6"/></svg></div><h2 data-i="sv4">Stroke and neurological recovery</h2></div>
+          <p data-i="sv4d">Exercise-based rehabilitation to improve movement, balance, and independence after a stroke or other neurological condition.</p>
+          <p class="lbl" data-i="common">Commonly treated</p>
+          <ul class="tags"><li data-i="sv4a">Stroke recovery</li><li data-i="sv4b">Balance and walking training</li><li data-i="sv4c">Muscle weakness</li><li data-i="sv4e">Coordination exercises</li></ul>
+          <div class="svc-foot"><span class="avail" data-i="avail">Clinic · Home visit</span><a class="btn btn-ghost" data-wa="svc:sv4" href="#" target="_blank" rel="noopener"><span data-i="ask">Ask about this service</span></a></div>
+        </article>
+        <article class="svc" id="svc-child">
+          <div class="svc-top"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="2.3"/><path d="M12 9v6M7.5 11l4.5 1 4.5-1M9 21l3-6 3 6"/></svg></div><h2 data-i="sv5">Pediatric physiotherapy</h2></div>
+          <p data-i="sv5d">Gentle, play-based physiotherapy that supports a child's movement and development, with parents involved at every step.</p>
+          <p class="lbl" data-i="common">Commonly treated</p>
+          <ul class="tags"><li class="ph" data-i="sv5a">[CONDITIONS TO CONFIRM WITH AFIFA]</li></ul>
+          <div class="svc-foot"><span class="avail" data-i="avail">Clinic · Home visit</span><a class="btn btn-ghost" data-wa="svc:sv5" href="#" target="_blank" rel="noopener"><span data-i="ask">Ask about this service</span></a></div>
+        </article>
+        <article class="svc" id="svc-elder">
+          <div class="svc-top"><div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M9 21V9a3.5 3.5 0 1 1 7 0"/></svg></div><h2 data-i="sv6">Elderly care and mobility</h2></div>
+          <p data-i="sv6d">Safe, personalised exercise to keep older adults mobile, steady on their feet, and independent at home.</p>
+          <p class="lbl" data-i="common">Commonly treated</p>
+          <ul class="tags"><li data-i="sv6a">Balance and fall prevention</li><li data-i="sv6b">Joint stiffness and arthritis</li><li data-i="sv6c">Strength and mobility</li><li data-i="sv6e">Walking confidence</li></ul>
+          <div class="svc-foot"><span class="avail" data-i="avail">Clinic · Home visit</span><a class="btn btn-ghost" data-wa="svc:sv6" href="#" target="_blank" rel="noopener"><span data-i="ask">Ask about this service</span></a></div>
+        </article>
+        <p class="note" data-i="svc_note">Treatment plans are decided after an assessment. This page is general information, not medical advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="band">
+        <div class="help">
+          <h2 class="h2" data-i="help_title">Not sure which service you need?</h2>
+          <p data-i="help_text">Tell us what is bothering you. We will guide you to the right next step.</p>
+        </div>
+        <div><a class="btn btn-primary" data-wa="general" href="#" target="_blank" rel="noopener"><span data-i="help_btn">Message us on WhatsApp</span></a></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span data-i="foot1">© Afifa Clinic</span>
+    <span data-i="foot2">[PHONE] · [EMAIL]</span>
+    <span data-i="foot3">Draft preview with placeholder content</span>
+  </div>
+</footer>
+
+<div class="stick"><a class="btn btn-primary" data-wa="general" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l1.3-4.2A8 8 0 1 1 8.4 18.8L4 20z"/><path d="M9 9.5c.3 2.2 2.3 4.2 4.5 4.5l1.2-1.2-1.8-1-.8.6a3 3 0 0 1-1.5-1.5l.6-.8-1-1.8L9 9.5z"/></svg><span data-i="fin_btn2">Book on WhatsApp</span></a></div>
+
+<script>
+(function(){
+  var CLINIC_OPEN=false; /* set to true on opening day */
+  var NUMBER="920000000000"; /* placeholder: replace with the clinic WhatsApp number, digits only with country code */
+  var D={
+    en:{brand:"Afifa Clinic",nav_services:"Services",nav_clinic:"Clinic",nav_home:"Home visits",nav_about:"About",nav_faq:"FAQ",
+      eyebrow:"Physiotherapy · Islamabad & Rawalpindi",h1:"Move better. Live better.",
+      sub:"Personalized physiotherapy with Dr. Afifa, at our clinic or in the comfort of your home.",
+      cta_clinic:"Book a clinic session",cta_home:"Request a home visit",cta_home2:"Request a home visit",
+      rom_label:"Knee flexion · sample range-of-motion reading",chip_home:"Home visits · Islamabad & Rawalpindi",chip_clinic:"Clinic sessions · Opening soon",
+      t1:"DPT, GC University Faisalabad",t2:"Clinic in [AREA/CITY]",t3:"Home visits in Islamabad and Rawalpindi",
+      s_eyebrow:"Services",s_title:"How we can help",sv1:"Back and neck pain",sv2:"Sports and muscle injuries",sv3:"Post-surgery rehabilitation",sv4:"Stroke and neurological recovery",sv5:"Pediatric physiotherapy",sv6:"Elderly care and mobility",
+      ph_clinic:"Photo placeholder · Clinic interior",c_eyebrow:"The clinic",c_title:"A calm space to recover",c_text:"[CLINIC DESCRIPTION: a short paragraph about the space and equipment]",
+      c_addr:"Address",c_addr_v:"[ADDRESS]",c_hours:"Hours",c_hours_v:"[HOURS]",c_open:"Opening",c_open_v:"[DATE]",
+      h_eyebrow:"Your first visit",h_title:"How it works",st1:"Message us",st1p:"Send us a message on WhatsApp.",st2:"Get assessed",st2p:"We look at your condition and goals.",st3:"Start your plan",st3p:"A treatment plan built around you.",
+      v_eyebrow:"Home visits",v_title:"Can't come to us? We'll come to you.",v_text:"Home sessions are available across Islamabad and Rawalpindi, ideal for children, elderly patients, and recovery after surgery.",city1:"Islamabad",city2:"Rawalpindi",
+      ph_about:"Photo placeholder · Dr. Afifa",a_eyebrow:"About",a_title:"Meet Dr. Afifa",a_text:"[SHORT BIO: her approach, why she became a physiotherapist]",a_cred:"DPT · GC University Faisalabad",
+      f_eyebrow:"Questions",f_title:"Good to know",q1:"Do you offer home visits?",a1:"Yes, in Islamabad and Rawalpindi.",q2:"Do I need a doctor's referral?",a2:"[TO CONFIRM WITH AFIFA]",q3:"What should I bring to my first session?",a3:"[TO CONFIRM WITH AFIFA]",
+      fin:"Ready to start feeling better?",fin_btn:"Book on WhatsApp",fin_btn2:"Book on WhatsApp",
+      foot1:"© Afifa Clinic",foot2:"[PHONE] · [EMAIL]",foot3:"Draft preview with placeholder content",
+      view_all:"View all services",back:"Home",sp_title:"Care that starts with listening",sp_sub:"Every plan begins with an assessment, so your treatment fits your condition, your goals, and your daily life.",
+      common:"Commonly treated",avail:"Clinic · Home visit",ask:"Ask about this service",
+      sv1d:"Hands-on treatment, targeted exercise, and posture guidance to ease pain and stiffness and help you move comfortably again.",sv1a:"Neck stiffness",sv1b:"Lower back pain",sv1c:"Posture-related pain",sv1e:"Sciatica",
+      sv2d:"Rehabilitation for muscle, ligament, and tendon injuries, with a gradual plan to rebuild strength and return to your activity.",sv2a:"Muscle strains",sv2b:"Ligament sprains",sv2c:"Tendon pain",sv2e:"Return-to-sport training",
+      sv3d:"Guided recovery after surgery to restore movement, strength, and confidence, following your surgeon's advice.",sv3a:"Joint replacement recovery",sv3b:"Fracture rehabilitation",sv3c:"Ligament repair recovery",sv3e:"Strength and mobility rebuilding",
+      sv4d:"Exercise-based rehabilitation to improve movement, balance, and independence after a stroke or other neurological condition.",sv4a:"Stroke recovery",sv4b:"Balance and walking training",sv4c:"Muscle weakness",sv4e:"Coordination exercises",
+      sv5d:"Gentle, play-based physiotherapy that supports a child's movement and development, with parents involved at every step.",sv5a:"[CONDITIONS TO CONFIRM WITH AFIFA]",
+      sv6d:"Safe, personalised exercise to keep older adults mobile, steady on their feet, and independent at home.",sv6a:"Balance and fall prevention",sv6b:"Joint stiffness and arthritis",sv6c:"Strength and mobility",sv6e:"Walking confidence",
+      svc_note:"Treatment plans are decided after an assessment. This page is general information, not medical advice.",
+      help_title:"Not sure which service you need?",help_text:"Tell us what is bothering you. We will guide you to the right next step.",help_btn:"Message us on WhatsApp",
+      hv_more:"How home visits work",hv_title:"Physiotherapy in your own space",hv_sub:"Dr. Afifa visits patients across Islamabad and Rawalpindi, so recovery can happen where you are most comfortable.",
+      hv_cov_eyebrow:"Coverage",hv_cov_title:"Where we visit",hv_areas:"Areas covered",hv_areas_v:"[SECTORS / AREAS TO CONFIRM]",hv_cov_note:"Not sure we cover your area? Message us and we will confirm.",
+      hv_who_eyebrow:"Who it helps",hv_who_title:"Home care that fits real life",
+      w1:"Children",w1d:"A familiar place helps little ones relax and take part in play-based exercises.",
+      w2:"Older adults",w2d:"No travel, no waiting rooms, and exercises practised in the space where balance matters most.",
+      w3:"After surgery",w3d:"Early recovery is easier when you do not have to travel while in pain.",
+      w4:"Limited mobility",w4d:"For patients who find it hard to leave the house, treatment comes to them.",
+      hv_h_eyebrow:"How a visit works",hv_h_title:"Simple from the first message",
+      hs1:"Message us",hs1p:"Tell us your area and what is bothering you.",hs2:"Confirm a time",hs2p:"We agree a day and time that suits you.",hs3:"Assessment at home",hs3p:"We assess you, start treatment, and plan your next sessions.",
+      hv_p_eyebrow:"Before we arrive",hv_p_title:"How to prepare",pr1:"A quiet, clear area where you can lie down and move",pr2:"Comfortable clothing you can move in",pr3:"Medical reports, scans, and prescriptions, if you have them",pr4:"A family member nearby, especially for children and older adults",
+      hv_d_hours:"Visit hours",hv_d_fee:"Visit fee",hv_d_equip:"Equipment brought",
+      hv_cta_title:"Ready to book a home visit?",hv_cta_text:"Send us your area and concern on WhatsApp. We will reply with available times.",
+      ab_more:"Read her story",ab_sub:"Physiotherapist with a DPT from GC University Faisalabad, caring for patients at the clinic and in their homes.",ab_story:"Her story",ab_bio2:"[SECOND PARAGRAPH: what she enjoys most about treating patients]",
+      ab_cred_eyebrow:"Credentials",ab_cred_title:"Qualifications and experience",ab_deg:"Degree",ab_deg_v:"DPT (Doctor of Physical Therapy)",ab_uni:"University",ab_uni_v:"GC University Faisalabad",
+      ab_reg:"Registration",ab_reg_v:"[REGISTRATION / LICENSE NUMBER]",ab_exp:"Experience",ab_exp_v:"[YEARS AND PLACES OF PRACTICE]",ab_lang:"Languages",ab_lang_v:"[LANGUAGES SPOKEN]",
+      ab_ap_eyebrow:"Her approach",ab_ap_title:"What to expect",ap1:"[APPROACH POINT 1]",ap2:"[APPROACH POINT 2]",ap3:"[APPROACH POINT 3]",apd:"[SHORT DESCRIPTION]",
+      nav_contact:"Contact",ct_title:"Book your session",ct_sub:"The fastest way to reach us is WhatsApp. Choose how you would like to be seen.",
+      ct_opt_eyebrow:"Choose one",ct_opt_title:"How would you like to be seen?",ct_soon:"Opening soon",ct_avail:"Available",
+      ct_c_title:"Clinic session",ct_c_text:"Visit Dr. Afifa at the clinic for an assessment and treatment.",ct_h_title:"Home visit",ct_h_text:"Treatment at home across Islamabad and Rawalpindi.",
+      ct_o_eyebrow:"Other ways to reach us",ct_o_title:"Get in touch",ct_wa:"WhatsApp",ct_ph:"Phone",ct_em:"Email",ct_so:"Social media",
+      ct_wa_v:"[WHATSAPP NUMBER]",ct_ph_v:"[PHONE]",ct_em_v:"[EMAIL]",ct_so_v:"[SOCIAL LINKS]",
+      ct_tip_title:"What to include in your message",ct_t1:"Your name",ct_t2:"What is bothering you",ct_t3:"Your preferred day and time",ct_t4:"Your area, for home visits",
+      ct_emerg:"For medical emergencies, please go to your nearest hospital. We cannot respond to emergencies through WhatsApp.",ct_map:"Map placeholder · added once the address is confirmed",
+      skip:"Skip to content",menu_label:"Menu",nav_label:"Main",lang_label:"Language",dial_label:"Animated range-of-motion dial",replay_label:"Replay animation",th_to_dark:"Switch to dark mode",th_to_light:"Switch to light mode",
+      hero_services:"See our services",cta_notify:"Notify me when it opens",chip_clinic_open:"Clinic sessions · Now open",
+      title_home:"Afifa Clinic | Physiotherapy in Islamabad & Rawalpindi",title_services:"Services | Afifa Clinic",title_hv:"Home Visits | Afifa Clinic",title_about:"About Dr. Afifa | Afifa Clinic",title_contact:"Contact and Booking | Afifa Clinic"},
+    ur:{brand:"عفیفہ کلینک",nav_services:"خدمات",nav_clinic:"کلینک",nav_home:"گھر پر وزٹ",nav_about:"تعارف",nav_faq:"سوالات",
+      eyebrow:"فزیوتھراپی · اسلام آباد اور راولپنڈی",h1:"بہتر حرکت، بہتر زندگی۔",
+      sub:"ڈاکٹر عفیفہ کے ساتھ ذاتی نوعیت کی فزیوتھراپی، ہمارے کلینک میں یا آپ کے اپنے گھر پر۔",
+      cta_clinic:"کلینک سیشن بک کریں",cta_home:"گھر پر وزٹ کی درخواست کریں",cta_home2:"گھر پر وزٹ کی درخواست کریں",
+      rom_label:"گھٹنے کا خم · حرکت کی حد کی مثال",chip_home:"گھر پر وزٹ · اسلام آباد اور راولپنڈی",chip_clinic:"کلینک سیشن · جلد شروع",
+      t1:"ڈی پی ٹی، جی سی یونیورسٹی فیصل آباد",t2:"کلینک: [علاقہ/شہر]",t3:"اسلام آباد اور راولپنڈی میں گھر پر وزٹ",
+      s_eyebrow:"خدمات",s_title:"ہم کیسے مدد کر سکتے ہیں",sv1:"کمر اور گردن کا درد",sv2:"کھیل اور پٹھوں کی چوٹیں",sv3:"سرجری کے بعد بحالی",sv4:"فالج اور اعصابی بحالی",sv5:"بچوں کی فزیوتھراپی",sv6:"بزرگوں کی دیکھ بھال اور چلنے پھرنے میں مدد",
+      ph_clinic:"تصویر کی جگہ · کلینک کا اندرونی حصہ",c_eyebrow:"کلینک",c_title:"صحت یابی کے لیے پُرسکون جگہ",c_text:"[کلینک کی تفصیل]",
+      c_addr:"پتہ",c_addr_v:"[پتہ]",c_hours:"اوقات",c_hours_v:"[اوقات]",c_open:"افتتاح",c_open_v:"[تاریخ]",
+      h_eyebrow:"آپ کا پہلا دورہ",h_title:"یہ کیسے کام کرتا ہے",st1:"پیغام کریں",st1p:"ہمیں واٹس ایپ پر پیغام بھیجیں۔",st2:"معائنہ کروائیں",st2p:"ہم آپ کی حالت اور مقاصد کا جائزہ لیتے ہیں۔",st3:"علاج شروع کریں",st3p:"آپ کے لیے بنایا گیا ذاتی علاجی منصوبہ۔",
+      v_eyebrow:"گھر پر وزٹ",v_title:"ہم تک آنا مشکل ہے؟ ہم آپ کے پاس آئیں گے۔",v_text:"اسلام آباد اور راولپنڈی میں گھر پر سیشن دستیاب ہیں، خاص طور پر بچوں، بزرگوں اور سرجری کے بعد بحالی کے لیے۔",city1:"اسلام آباد",city2:"راولپنڈی",
+      ph_about:"تصویر کی جگہ · ڈاکٹر عفیفہ",a_eyebrow:"تعارف",a_title:"ڈاکٹر عفیفہ سے ملیں",a_text:"[مختصر تعارف]",a_cred:"ڈی پی ٹی · جی سی یونیورسٹی فیصل آباد",
+      f_eyebrow:"سوالات",f_title:"جاننے کی باتیں",q1:"کیا آپ گھر پر وزٹ کرتی ہیں؟",a1:"جی ہاں، اسلام آباد اور راولپنڈی میں۔",q2:"کیا ڈاکٹر کا ریفرل ضروری ہے؟",a2:"[عفیفہ سے تصدیق]",q3:"پہلے سیشن میں کیا ساتھ لانا ہے؟",a3:"[عفیفہ سے تصدیق]",
+      fin:"بہتر محسوس کرنے کے لیے تیار ہیں؟",fin_btn:"واٹس ایپ پر بک کریں",fin_btn2:"واٹس ایپ پر بک کریں",
+      foot1:"© عفیفہ کلینک",foot2:"[فون] · [ای میل]",foot3:"ابتدائی نمونہ، فرضی مواد کے ساتھ",
+      view_all:"تمام خدمات دیکھیں",back:"ہوم",sp_title:"علاج کا آغاز آپ کو سننے سے",sp_sub:"ہر منصوبہ معائنے سے شروع ہوتا ہے تاکہ علاج آپ کی حالت، مقاصد اور روزمرہ زندگی کے مطابق ہو۔",
+      common:"عام طور پر علاج کیے جانے والے مسائل",avail:"کلینک · گھر پر وزٹ",ask:"اس خدمت کے بارے میں پوچھیں",
+      sv1d:"ہاتھ سے علاج، مخصوص ورزشیں اور بیٹھنے اٹھنے کے درست انداز کی رہنمائی تاکہ درد اور اکڑاؤ کم ہو اور آپ دوبارہ آرام سے حرکت کر سکیں۔",sv1a:"گردن کی اکڑن",sv1b:"کمر کے نچلے حصے کا درد",sv1c:"غلط نشست سے ہونے والا درد",sv1e:"سائٹیکا",
+      sv2d:"پٹھوں، لِگامنٹ اور ٹینڈن کی چوٹوں کی بحالی، اور طاقت واپس لانے اور سرگرمی پر لوٹنے کا مرحلہ وار منصوبہ۔",sv2a:"پٹھوں میں کھنچاؤ",sv2b:"لِگامنٹ کی موچ",sv2c:"ٹینڈن کا درد",sv2e:"کھیل میں واپسی کی تربیت",
+      sv3d:"سرجری کے بعد رہنمائی کے ساتھ بحالی تاکہ حرکت، طاقت اور اعتماد لوٹ آئے، آپ کے سرجن کے مشورے کے مطابق۔",sv3a:"جوڑ کی تبدیلی کے بعد بحالی",sv3b:"ہڈی ٹوٹنے کے بعد بحالی",sv3c:"لِگامنٹ کی مرمت کے بعد بحالی",sv3e:"طاقت اور حرکت کی بحالی",
+      sv4d:"فالج یا دیگر اعصابی بیماریوں کے بعد حرکت، توازن اور خود انحصاری بہتر بنانے کے لیے ورزش پر مبنی بحالی۔",sv4a:"فالج کے بعد بحالی",sv4b:"توازن اور چلنے کی تربیت",sv4c:"پٹھوں کی کمزوری",sv4e:"ہم آہنگی کی ورزشیں",
+      sv5d:"نرم، کھیل پر مبنی فزیوتھراپی جو بچے کی حرکت اور نشوونما میں مدد دیتی ہے، ہر قدم پر والدین کی شمولیت کے ساتھ۔",sv5a:"[عفیفہ سے تصدیق: حالات]",
+      sv6d:"بزرگوں کو متحرک، مستحکم اور گھر پر خود مختار رکھنے کے لیے محفوظ اور ذاتی نوعیت کی ورزشیں۔",sv6a:"توازن اور گرنے سے بچاؤ",sv6b:"جوڑوں کی اکڑن اور گٹھیا",sv6c:"طاقت اور حرکت",sv6e:"چلنے میں اعتماد",
+      svc_note:"علاجی منصوبہ معائنے کے بعد طے ہوتا ہے۔ یہ صفحہ عمومی معلومات ہے، طبی مشورہ نہیں۔",
+      help_title:"یقین نہیں کہ کون سی خدمت درکار ہے؟",help_text:"ہمیں اپنی تکلیف بتائیں، ہم آپ کو درست اگلا قدم بتائیں گے۔",help_btn:"واٹس ایپ پر پیغام کریں",
+      hv_more:"گھر پر وزٹ کیسے کام کرتا ہے",hv_title:"آپ کے اپنے گھر میں فزیوتھراپی",hv_sub:"ڈاکٹر عفیفہ اسلام آباد اور راولپنڈی میں مریضوں کے گھر آتی ہیں تاکہ صحت یابی وہیں ہو جہاں آپ سب سے زیادہ آرام محسوس کریں۔",
+      hv_cov_eyebrow:"دائرہ کار",hv_cov_title:"ہم کہاں آتے ہیں",hv_areas:"شامل علاقے",hv_areas_v:"[سیکٹرز / علاقے: تصدیق باقی]",hv_cov_note:"یقین نہیں کہ آپ کا علاقہ شامل ہے؟ ہمیں پیغام کریں، ہم تصدیق کر دیں گے۔",
+      hv_who_eyebrow:"کن کے لیے",hv_who_title:"ایسی دیکھ بھال جو آپ کی زندگی کے مطابق ہو",
+      w1:"بچے",w1d:"جانی پہچانی جگہ بچوں کو پرسکون رکھتی ہے اور وہ کھیل پر مبنی ورزشوں میں آسانی سے حصہ لیتے ہیں۔",
+      w2:"بزرگ",w2d:"نہ سفر، نہ انتظار، اور ورزشیں اسی جگہ جہاں توازن کی سب سے زیادہ ضرورت ہوتی ہے۔",
+      w3:"سرجری کے بعد",w3d:"ابتدائی بحالی آسان ہوتی ہے جب درد میں سفر نہ کرنا پڑے۔",
+      w4:"محدود حرکت",w4d:"جن مریضوں کے لیے گھر سے نکلنا مشکل ہو، ان کے لیے علاج ان کے پاس آتا ہے۔",
+      hv_h_eyebrow:"وزٹ کیسے ہوتا ہے",hv_h_title:"پہلے پیغام سے ہی آسان",
+      hs1:"پیغام کریں",hs1p:"اپنا علاقہ اور اپنی تکلیف بتائیں۔",hs2:"وقت طے کریں",hs2p:"ہم آپ کی سہولت کے مطابق دن اور وقت طے کرتے ہیں۔",hs3:"گھر پر معائنہ",hs3p:"ہم معائنہ کرتے ہیں، علاج شروع کرتے ہیں اور اگلے سیشنز کا منصوبہ بناتے ہیں۔",
+      hv_p_eyebrow:"آنے سے پہلے",hv_p_title:"تیاری کیسے کریں",pr1:"ایک پرسکون، کھلی جگہ جہاں آپ لیٹ اور حرکت کر سکیں",pr2:"آرام دہ لباس جس میں حرکت کر سکیں",pr3:"طبی رپورٹس، اسکینز اور نسخے، اگر موجود ہوں",pr4:"کوئی گھر کا فرد قریب موجود ہو، خاص طور پر بچوں اور بزرگوں کے لیے",
+      hv_d_hours:"وزٹ کے اوقات",hv_d_fee:"وزٹ کی فیس",hv_d_equip:"ساتھ لایا جانے والا سامان",
+      hv_cta_title:"گھر پر وزٹ بک کرنے کے لیے تیار ہیں؟",hv_cta_text:"واٹس ایپ پر اپنا علاقہ اور مسئلہ بھیجیں۔ ہم دستیاب اوقات کے ساتھ جواب دیں گے۔",
+      ab_more:"ان کی کہانی پڑھیں",ab_sub:"ڈاکٹر عفیفہ نے جی سی یونیورسٹی فیصل آباد سے ڈی پی ٹی کیا ہے اور کلینک میں اور مریضوں کے گھروں پر علاج کرتی ہیں۔",ab_story:"ان کی کہانی",ab_bio2:"[دوسرا پیراگراف: مریضوں کے علاج میں انہیں سب سے زیادہ کیا پسند ہے]",
+      ab_cred_eyebrow:"اسناد",ab_cred_title:"تعلیم اور تجربہ",ab_deg:"ڈگری",ab_deg_v:"ڈی پی ٹی (ڈاکٹر آف فزیکل تھراپی)",ab_uni:"یونیورسٹی",ab_uni_v:"جی سی یونیورسٹی فیصل آباد",
+      ab_reg:"رجسٹریشن",ab_reg_v:"[رجسٹریشن / لائسنس نمبر]",ab_exp:"تجربہ",ab_exp_v:"[تجربے کے سال اور مقامات]",ab_lang:"زبانیں",ab_lang_v:"[بولی جانے والی زبانیں]",
+      ab_ap_eyebrow:"ان کا طریقہ",ab_ap_title:"آپ کیا توقع رکھیں",ap1:"[نکتہ 1]",ap2:"[نکتہ 2]",ap3:"[نکتہ 3]",apd:"[مختصر تفصیل]",
+      nav_contact:"رابطہ",ct_title:"اپنا سیشن بک کریں",ct_sub:"ہم تک پہنچنے کا سب سے تیز طریقہ واٹس ایپ ہے۔ بتائیں آپ کیسے علاج کروانا چاہتے ہیں۔",
+      ct_opt_eyebrow:"ایک چنیں",ct_opt_title:"آپ کیسے علاج کروانا چاہیں گے؟",ct_soon:"جلد شروع",ct_avail:"دستیاب",
+      ct_c_title:"کلینک سیشن",ct_c_text:"معائنے اور علاج کے لیے کلینک میں ڈاکٹر عفیفہ سے ملیں۔",ct_h_title:"گھر پر وزٹ",ct_h_text:"اسلام آباد اور راولپنڈی میں گھر پر علاج۔",
+      ct_o_eyebrow:"رابطے کے دیگر ذرائع",ct_o_title:"ہم سے رابطہ کریں",ct_wa:"واٹس ایپ",ct_ph:"فون",ct_em:"ای میل",ct_so:"سوشل میڈیا",
+      ct_wa_v:"[واٹس ایپ نمبر]",ct_ph_v:"[فون نمبر]",ct_em_v:"[ای میل]",ct_so_v:"[سوشل میڈیا لنکس]",
+      ct_tip_title:"پیغام میں کیا لکھیں",ct_t1:"آپ کا نام",ct_t2:"آپ کو کیا تکلیف ہے",ct_t3:"آپ کا پسندیدہ دن اور وقت",ct_t4:"آپ کا علاقہ (گھر پر وزٹ کے لیے)",
+      ct_emerg:"طبی ہنگامی صورت میں اپنے قریبی ہسپتال جائیں۔ واٹس ایپ پر ہنگامی صورتحال میں جواب ممکن نہیں۔",ct_map:"نقشے کی جگہ · پتہ طے ہونے پر شامل ہوگا",
+      skip:"مواد پر جائیں",menu_label:"مینو",nav_label:"مین مینو",lang_label:"زبان",dial_label:"حرکت کی حد ناپنے کا متحرک ڈائل",replay_label:"دوبارہ چلائیں",th_to_dark:"ڈارک موڈ پر جائیں",th_to_light:"لائٹ موڈ پر جائیں",
+      hero_services:"ہماری خدمات دیکھیں",cta_notify:"کھلنے پر اطلاع دیں",chip_clinic_open:"کلینک سیشن · اب کھلا ہے",
+      title_home:"عفیفہ کلینک | اسلام آباد اور راولپنڈی میں فزیوتھراپی",title_services:"خدمات | عفیفہ کلینک",title_hv:"گھر پر وزٹ | عفیفہ کلینک",title_about:"ڈاکٹر عفیفہ کا تعارف | عفیفہ کلینک",title_contact:"رابطہ اور بکنگ | عفیفہ کلینک"}
+  };
+  var MSG={
+    en:{clinic:"Hi, I'd like to book a clinic session.",home:"Hi, I'd like to request a home visit.",general:"Hi, I'd like to book an appointment.",notify:"Hi, please let me know when the clinic opens."},
+    ur:{clinic:"السلام علیکم، میں کلینک سیشن بک کرنا چاہتا/چاہتی ہوں۔",home:"السلام علیکم، میں گھر پر وزٹ کی درخواست کرنا چاہتا/چاہتی ہوں۔",general:"السلام علیکم، میں اپائنٹمنٹ بک کرنا چاہتا/چاہتی ہوں۔",notify:"السلام علیکم، براہ کرم کلینک کھلنے پر مجھے اطلاع دیں۔"}
+  };
+  var root=document.documentElement, lang="en";
+  function store(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+  function load(k){try{return localStorage.getItem(k)}catch(e){return null}}
+
+  function setLang(l){
+    lang=l; root.setAttribute("lang",l); root.setAttribute("dir",l==="ur"?"rtl":"ltr");
+    document.querySelectorAll("[data-i]").forEach(function(el){var v=D[l][el.getAttribute("data-i")]; if(v!==undefined) el.textContent=v;});
+    document.querySelectorAll("[data-wa]").forEach(function(a){
+      var k=a.getAttribute("data-wa"), m;
+      if(k.indexOf("svc:")===0){
+        var nm=D[l][k.slice(4)];
+        m=l==="ur"?"السلام علیکم، میں "+nm+" کے بارے میں پوچھنا چاہتا/چاہتی ہوں۔":"Hi, I'd like to ask about "+nm.toLowerCase()+".";
+      }else{m=MSG[l][k]}
+      a.setAttribute("href","https://wa.me/"+NUMBER+"?text="+encodeURIComponent(m));
+    });
+    document.getElementById("l-en").setAttribute("aria-pressed",String(l==="en"));
+    document.getElementById("l-ur").setAttribute("aria-pressed",String(l==="ur"));
+    store("afifa-lang",l);
+    document.querySelectorAll("[data-al]").forEach(function(el){var v=D[l][el.getAttribute("data-al")]; if(v!==undefined) el.setAttribute("aria-label",v)});
+    if(typeof updateTitle==="function") updateTitle();
+    if(typeof updateThemeUI==="function") updateThemeUI();
+  }
+  document.getElementById("l-en").addEventListener("click",function(){setLang("en")});
+  document.getElementById("l-ur").addEventListener("click",function(){setLang("ur")});
+
+  var mq=window.matchMedia("(prefers-color-scheme: dark)");
+  function isDark(){var t=root.getAttribute("data-theme"); return t?t==="dark":mq.matches}
+  var SUN='<circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M18.4 5.6L17 7M7 17l-1.4 1.4"/>', MOON='<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>';
+  function updateThemeUI(){
+    var dk=isDark(), lbl=D[lang][dk?"th_to_light":"th_to_dark"];
+    var ic=document.getElementById("theme-ic"); if(ic) ic.innerHTML=dk?SUN:MOON;
+    ["theme","theme2"].forEach(function(id){var b=document.getElementById(id); if(b) b.setAttribute("aria-label",lbl)});
+    var t2=document.getElementById("theme2-lbl"); if(t2) t2.textContent=lbl;
+  }
+  function toggleTheme(){var next=isDark()?"light":"dark"; root.setAttribute("data-theme",next); store("afifa-theme",next); updateThemeUI();}
+  document.getElementById("theme").addEventListener("click",toggleTheme);
+  document.getElementById("theme2").addEventListener("click",toggleTheme);
+  mq.addEventListener("change",updateThemeUI);
+
+  /* mobile menu */
+  var menu=document.getElementById("menu"), sheet=document.getElementById("sheet"), icO=document.getElementById("ic-open"), icC=document.getElementById("ic-close");
+  function setSheet(open,focusBack){
+    sheet.hidden=!open; menu.setAttribute("aria-expanded",String(open)); icO.hidden=open; icC.hidden=!open;
+    if(open){var f=sheet.querySelector("a"); if(f) f.focus();} else if(focusBack){menu.focus();}
+  }
+  menu.addEventListener("click",function(){setSheet(sheet.hidden,false)});
+  sheet.addEventListener("click",function(e){if(e.target.closest("a")) setSheet(false,false)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!sheet.hidden) setSheet(false,true)});
+  document.addEventListener("click",function(e){if(!sheet.hidden&&!sheet.contains(e.target)&&!menu.contains(e.target)) setSheet(false,false)});
+  window.matchMedia("(min-width:1100px)").addEventListener("change",function(e){if(e.matches) setSheet(false,false)});
+
+  /* skip link */
+  document.getElementById("skip").addEventListener("click",function(e){
+    e.preventDefault(); var t=document.querySelector("main:not([hidden]) h1"); if(t){t.setAttribute("tabindex","-1"); t.focus();}
+  });
+  var st=load("afifa-theme"); if(st==="light"||st==="dark") root.setAttribute("data-theme",st);
+
+  /* goniometer */
+  var CX=180,CY=190,NS="http://www.w3.org/2000/svg";
+  function pt(r,a){var t=a*Math.PI/180;return [CX+r*Math.cos(t),CY-r*Math.sin(t)]}
+  var g=document.getElementById("ticks");
+  for(var a=0;a<=180;a+=10){
+    var major=a%30===0, p1=pt(150,a), p2=pt(major?133:142,a);
+    var ln=document.createElementNS(NS,"line");
+    ln.setAttribute("x1",p1[0]);ln.setAttribute("y1",p1[1]);ln.setAttribute("x2",p2[0]);ln.setAttribute("y2",p2[1]);
+    ln.setAttribute("stroke","var(--ink)");ln.setAttribute("stroke-opacity",major?".7":".35");ln.setAttribute("stroke-width",major?"2":"1.2");
+    g.appendChild(ln);
+    if(major){
+      var pl=pt(116,a), tx=document.createElementNS(NS,"text");
+      tx.setAttribute("x",pl[0]);tx.setAttribute("y",pl[1]);tx.setAttribute("text-anchor","middle");tx.setAttribute("dominant-baseline","middle");
+      tx.setAttribute("font-size","11");tx.setAttribute("fill","var(--muted)");tx.setAttribute("font-family","Figtree,system-ui,sans-serif");
+      tx.textContent=a; g.appendChild(tx);
+    }
+  }
+  var arm=document.getElementById("arm"),tip=document.getElementById("tip"),wedge=document.getElementById("wedge"),deg=document.getElementById("deg");
+  function draw(th){
+    var e=pt(140,th), w=pt(110,th);
+    arm.setAttribute("x2",e[0]);arm.setAttribute("y2",e[1]);
+    tip.setAttribute("cx",e[0]);tip.setAttribute("cy",e[1]);
+    wedge.setAttribute("d","M"+CX+" "+CY+" L"+(CX+110)+" "+CY+" A110 110 0 0 0 "+w[0].toFixed(2)+" "+w[1].toFixed(2)+" Z");
+    deg.textContent=Math.round(th)+"°";
+  }
+  var reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches, raf=0, DUR=4500;
+  var replay=document.getElementById("replay");
+  function play(){
+    cancelAnimationFrame(raf);
+    if(reduce){draw(110);return}
+    var t0=null;
+    raf=requestAnimationFrame(function step(ts){
+      if(t0===null) t0=ts; var e=ts-t0;
+      if(e>=DUR){draw(110);return}
+      draw(110+38*Math.sin(e/480)*(1-e/DUR)); raf=requestAnimationFrame(step);
+    });
+  }
+  if(replay){ if(reduce) replay.hidden=true; replay.addEventListener("click",play); }
+  play();
+
+  /* simple hash router: #services (and #svc-*) show the Services page, everything else shows Home */
+  var vHome=document.getElementById("top"), vSvc=document.getElementById("view-services"), vHv=document.getElementById("view-home-visits"), vAb=document.getElementById("view-about"), vCt=document.getElementById("view-contact");
+  var curView=null;
+  function updateTitle(){
+    var k={"home":"title_home","services":"title_services","home-visits":"title_hv","about":"title_about","contact":"title_contact"}[curView];
+    if(k&&D[lang][k]) document.title=D[lang][k];
+  }
+  function route(initial){
+    var h=location.hash.replace("#",""), view="home";
+    if(h==="services"||h.indexOf("svc-")===0) view="services"; else if(h==="home-visits") view="home-visits"; else if(h==="about") view="about"; else if(h==="contact") view="contact";
+    var changed=(view!==curView); curView=view;
+    vHome.hidden=view!=="home"; vSvc.hidden=view!=="services"; vHv.hidden=view!=="home-visits"; vAb.hidden=view!=="about"; vCt.hidden=view!=="contact";
+    document.querySelectorAll("nav a, .sheet a").forEach(function(a){
+      var hr=a.getAttribute("href");
+      var cur=(view==="services"&&hr==="#services")||(view==="home-visits"&&hr==="#home-visits")||(view==="about"&&hr==="#about")||(view==="contact"&&hr==="#contact");
+      if(cur) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+    updateTitle();
+    var el=(h&&h!=="top")?document.getElementById(h):null;
+    if(el) el.scrollIntoView(); else window.scrollTo(0,0);
+    setSheet(false,false);
+    if(changed&&initial!==true&&!el){var t=document.querySelector("main:not([hidden]) h1"); if(t){t.setAttribute("tabindex","-1"); t.focus({preventScroll:true});}}
+  }
+  window.addEventListener("hashchange",function(){route(false)});
+
+  (function(){
+    var cb=document.querySelector('#view-contact [data-wa="clinic"]');
+    if(!CLINIC_OPEN){
+      if(cb){cb.setAttribute("data-wa","notify"); var sp=cb.querySelector("span"); if(sp) sp.setAttribute("data-i","cta_notify");}
+    }else{
+      document.querySelectorAll('[data-i="ct_soon"]').forEach(function(x){var p=x.closest(".pill"); if(p) p.hidden=true;});
+      document.querySelectorAll('[data-i="chip_clinic"]').forEach(function(x){x.setAttribute("data-i","chip_clinic_open");});
+    }
+  })();
+  var saved=load("afifa-lang"); setLang(saved==="ur"?"ur":"en"); route(true);
+})();
+</script>
